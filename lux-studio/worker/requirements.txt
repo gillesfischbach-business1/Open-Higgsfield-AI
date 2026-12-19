@@ -1,0 +1,17 @@
+# Alles läuft auf dem Prozessor (CPU) der kostenlosen GitHub-Rechner.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.4.1+cpu
+numpy==1.26.4
+pillow==10.4.0
+diffusers==0.31.0
+transformers==4.44.2
+huggingface-hub==0.25.2
+accelerate==0.34.2
+safetensors==0.4.5
+omegaconf==2.3.0
+einops==0.8.0
+trimesh==4.4.9
+PyMCubes==0.1.6
+rembg==2.0.57
+onnxruntime==1.19.2
+scipy==1.14.1

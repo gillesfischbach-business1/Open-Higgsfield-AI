@@ -1,0 +1,106 @@
+name: Lux Studio
+run-name: "Lux Studio: ${{ inputs.aufgabe || 'Selbsttest' }} ${{ inputs.auftrag_id }}"
+
+# Freie KI-Werkstatt auf den kostenlosen GitHub-Rechnern (nur CPU).
+# Starten: Reiter "Actions" → "Lux Studio" → "Run workflow", Felder ausfüllen.
+# Ergebnis: unten im fertigen Lauf unter "Artifacts" herunterladen.
+on:
+  workflow_dispatch:
+    inputs:
+      aufgabe:
+        description: "Was soll gemacht werden?"
+        type: choice
+        options: [figur, bild, freistellen, 3d, textur]
+        default: bild
+      prompt:
+        description: "Beschreibung (für figur, bild, textur) – am besten Englisch"
+        type: string
+        default: ""
+      eingabe:
+        description: "Bild für freistellen/3d: Internet-Adresse (https://…) oder Pfad im Zweig lux-eingaben"
+        type: string
+        default: ""
+      format:
+        description: "Bildformat"
+        type: choice
+        options: [quadrat, hoch, quer]
+        default: quadrat
+      auftrag_id:
+        description: "Kennung (füllt Lux Studio automatisch aus, sonst leer lassen)"
+        type: string
+        default: ""
+  push:
+    branches: [lux-studio]
+    paths: ["lux-studio/worker/**", ".github/workflows/lux-studio.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lux-studio-${{ inputs.auftrag_id || github.run_id }}
+
+jobs:
+  arbeiten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        # Bei "Run workflow" genau eine Aufgabe, beim Selbsttest (push) zwei
+        aufgabe: ${{ fromJSON(github.event_name == 'workflow_dispatch' && format('["{0}"]', inputs.aufgabe) || '["figur","textur"]') }}
+    env:
+      PROMPT: ${{ github.event_name == 'workflow_dispatch' && inputs.prompt || (matrix.aufgabe == 'textur' && 'old luxembourg sandstone wall' || 'young freerunner, dark jacket, cargo pants, sneakers, small backpack') }}
+      EINGABE: ${{ inputs.eingabe }}
+      FORMAT: ${{ inputs.format || 'quadrat' }}
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: lux-studio/worker
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: lux-studio/worker/requirements.txt
+
+      - name: Modelle aus dem Zwischenspeicher holen
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.u2net
+          key: lux-modelle-v1-${{ matrix.aufgabe }}
+          restore-keys: lux-modelle-v1-
+
+      - name: Werkzeuge installieren
+        run: pip install -r lux-studio/worker/requirements.txt
+
+      - name: Eingabebild holen
+        if: env.EINGABE != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          mkdir -p eingabe
+          case "$EINGABE" in
+            https://*) curl -fsSL --max-time 120 -o eingabe/bild "$EINGABE" ;;
+            *) gh api "repos/${{ github.repository }}/contents/$EINGABE?ref=lux-eingaben" \
+                 -H "Accept: application/vnd.github.raw" > eingabe/bild ;;
+          esac
+          python -c "from PIL import Image; im=Image.open('eingabe/bild'); print('Eingabebild', im.size, im.mode)"
+
+      - name: "Rechnen: ${{ matrix.aufgabe }}"
+        run: |
+          ARGS=(--aufgabe "${{ matrix.aufgabe }}" --prompt "$PROMPT" --format "$FORMAT" --aus ergebnis)
+          if [ -f eingabe/bild ]; then ARGS+=(--eingabe eingabe/bild); fi
+          python lux-studio/worker/run.py "${ARGS[@]}"
+
+      - name: Ergebnis hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ergebnis-${{ matrix.aufgabe }}-${{ inputs.auftrag_id || github.run_id }}
+          path: ergebnis/
+          retention-days: 14
+          if-no-files-found: warn
