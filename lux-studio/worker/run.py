@@ -64,6 +64,8 @@ def bild(prompt: str, aus: Path, breite=512, hoehe=512, schritte=4, seed=None, n
                width=int(breite), height=int(hoehe), generator=g).images[0]
     ziel = aus / f"{name}.png"
     img.save(ziel)
+    arr = np.asarray(img, dtype=np.float32)
+    log(f"Bild fertig: {img.size[0]}×{img.size[1]}, Helligkeit {arr.mean():.0f}/255, Kontrast {arr.std():.0f}")
     return ziel
 
 
@@ -78,6 +80,8 @@ def freistellen(eingabe: Path, aus: Path, modell="isnet-general-use") -> Path:
     out = remove(img, session=sess)
     ziel = aus / "freigestellt.png"
     out.save(ziel)
+    alpha = np.asarray(out)[..., 3]
+    log(f"Freigestellt: {100 * (alpha > 128).mean():.0f} % des Bildes bleiben stehen")
     return ziel
 
 
@@ -246,6 +250,9 @@ def main() -> int:
     status["dateien"] = sorted(p.name for p in aus.iterdir())
     (aus / "status.json").write_text(json.dumps(status, ensure_ascii=False, indent=2), encoding="utf-8")
     (aus / "protokoll.txt").write_text("\n".join(LOG), encoding="utf-8")
+    if os.environ.get("GITHUB_ACTIONS"):  # Kurzfassung oben im Lauf anzeigen
+        kurz = " | ".join(z.split("] ", 1)[-1] for z in LOG[-6:]).replace("\n", " ")
+        print(f"::notice title=Lux Studio {a.aufgabe}::{'OK' if status['ok'] else 'FEHLER'} – {kurz}"[:900])
     return 0 if status["ok"] else 1
 
 
