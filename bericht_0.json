@@ -1,0 +1,37 @@
+[
+ {
+  "id": "w1",
+  "take": 5,
+  "cer": 0.032,
+  "dauer": 2.9,
+  "gehoert": " Herr mit dem Umschlag, Bürschchen!"
+ },
+ {
+  "id": "dcatch",
+  "take": 7,
+  "cer": 0.073,
+  "dauer": 5.02,
+  "gehoert": " Schon gut, schon gut. Hier ist die Kasse. Et det mêr lêt?"
+ },
+ {
+  "id": "b0",
+  "take": 1,
+  "cer": 0.13,
+  "dauer": 3.84,
+  "gehoert": " Einmal grumpere Kichelsche mit Apfelmus.  Guten Appetit!"
+ },
+ {
+  "id": "x0",
+  "take": 2,
+  "cer": 0.062,
+  "dauer": 1.48,
+  "gehoert": " Hey, pass doch auf!"
+ },
+ {
+  "id": "x6",
+  "take": 2,
+  "cer": 0.13,
+  "dauer": 3.72,
+  "gehoert": " Der Bus 12 ist schon wieder zu spät, typisch."
+ }
+]
