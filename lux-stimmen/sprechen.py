@@ -2,6 +2,8 @@
 # Je Satz mehrere Aufnahmen, Spracherkennung (faster-whisper) prüft jede, die genaueste gewinnt.
 import json, os, sys, time, re, unicodedata
 import torch, torchaudio as ta
+_tl = torch.load  # Modelldateien wurden auf GPU gespeichert: auf CPU umleiten
+torch.load = lambda *a, **k: _tl(*a, **{**k, 'map_location': k.get('map_location') or torch.device('cpu')})
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 from faster_whisper import WhisperModel
 
