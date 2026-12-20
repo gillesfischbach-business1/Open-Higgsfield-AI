@@ -1,0 +1,645 @@
+[
+ {
+  "id": "intro1",
+  "who": "narr",
+  "ref": "erzaehler",
+  "emo": "ruhig-spannend",
+  "ex": 0.45,
+  "cfg": 0.5,
+  "text": "Kapitel eins: Der Umschlag. Luxemburg, kurz vor Sonnenuntergang. Deine Freundin Lena arbeitet im Stadtarchiv – und dort hat sie etwas gefunden, das nicht für ihre Augen bestimmt war: Ein Bauherr will die obere Bastion heimlich abreißen lassen. Du sollst den Umschlag zu einer Journalistin bringen, die oben auf der Bastion wartet. Nur: Der Wachmann des Bauherrn hat dich längst gesehen …",
+  "fx": null
+ },
+ {
+  "id": "intro2",
+  "who": "narr",
+  "ref": "erzaehler",
+  "emo": "ruhig-spannend",
+  "ex": 0.5,
+  "cfg": 0.5,
+  "text": "Kapitel zwei: Nacht im Regen. Der Artikel ist erschienen, und die ganze Stadt spricht über nichts anderes. Jetzt will der Bauherr das Original zurück – und er weiß genau, wer es hat. Es ist Nacht, es regnet in Strömen, und sein Wachmann ist diesmal schneller. Bring den Umschlag in den Tresor der Bastion.",
+  "fx": null
+ },
+ {
+  "id": "intro4",
+  "who": "narr",
+  "ref": "erzaehler",
+  "emo": "ruhig-spannend",
+  "ex": 0.55,
+  "cfg": 0.5,
+  "text": "Kapitel drei: Die Kasematten. Der Bauherr gibt nicht auf. Seine Leute haben dich bis zum Bockfelsen gejagt. Der einzige Ausweg führt durch die alten Kasematten – dunkle Gänge, tief im Fels, mit Kanonen, Fackeln und Abgründen. Lena wartet am anderen Ende. Im Tageslicht.",
+  "fx": null
+ },
+ {
+  "id": "intro5",
+  "who": "narr",
+  "ref": "erzaehler",
+  "emo": "ruhig-spannend",
+  "ex": 0.45,
+  "cfg": 0.5,
+  "text": "Kapitel vier: Im Müllerthal. Der Bauherr ist verurteilt – aber einer seiner Leute sinnt auf Rache. Lena und du flüchtet ins Müllerthal, die Kleine Luxemburger Schweiz: Sandsteinfelsen, enge Spalten, Bäche und Wald. Lena ist schon oben auf dem Aussichtsfelsen. Lauf, kletter, spring – der Wachmann ist dir wieder auf den Fersen.",
+  "fx": null
+ },
+ {
+  "id": "intro3",
+  "who": "narr",
+  "ref": "erzaehler",
+  "emo": "freundlich",
+  "ex": 0.4,
+  "cfg": 0.5,
+  "text": "Freies Erkunden. Heute jagt dich niemand – genieß es. Schlender durch die Altstadt, fahr Taxi, aber Vorsicht vor der Polizei. Am Zeitungskiosk wartet ein Auftrag, und unten am Bahnhof darfst du sogar den Zug selbst steuern. Mit E benutzt du Dinge.",
+  "fx": null
+ },
+ {
+  "id": "lena1_start",
+  "who": "lena",
+  "ref": "lena",
+  "emo": "dringend",
+  "ex": 0.7,
+  "cfg": 0.45,
+  "text": "Moien! Hörst du mich? Er ist direkt hinter dir! Rauf auf die Dächer – da oben ist er langsamer!",
+  "fx": "radio"
+ },
+ {
+  "id": "lena1_high",
+  "who": "lena",
+  "ref": "lena",
+  "emo": "konzentriert",
+  "ex": 0.55,
+  "cfg": 0.45,
+  "text": "Die Dächer werden höher. Spring früh ab – und nimm die Münzen mit!",
+  "fx": "radio"
+ },
+ {
+  "id": "lena1_bridge",
+  "who": "lena",
+  "ref": "lena",
+  "emo": "aufgeregt",
+  "ex": 0.75,
+  "cfg": 0.45,
+  "text": "Da ist die Brücke! In der Mitte fehlt ein Stück. Nimm Anlauf und spring an der Kante – allez!",
+  "fx": "radio"
+ },
+ {
+  "id": "lena1_valley",
+  "who": "lena",
+  "ref": "lena",
+  "emo": "erleichtert",
+  "ex": 0.7,
+  "cfg": 0.45,
+  "text": "Jo! Du hast es geschafft! Jetzt nur noch die Stufen hoch zur Bastion. Die Journalistin wartet bei der Fahne.",
+  "fx": "radio"
+ },
+ {
+  "id": "lena2_start",
+  "who": "lena",
+  "ref": "lena",
+  "emo": "besorgt",
+  "ex": 0.6,
+  "cfg": 0.45,
+  "text": "Pass auf, die Dächer sind klatschnass. Und er ist heute Nacht schneller als sonst!",
+  "fx": "radio"
+ },
+ {
+  "id": "lena2_high",
+  "who": "lena",
+  "ref": "lena",
+  "emo": "ruhig",
+  "ex": 0.45,
+  "cfg": 0.45,
+  "text": "Bleib im Licht der Laternen. Dann siehst du die Kanten besser.",
+  "fx": "radio"
+ },
+ {
+  "id": "lena2_bridge",
+  "who": "lena",
+  "ref": "lena",
+  "emo": "ermutigend",
+  "ex": 0.65,
+  "cfg": 0.45,
+  "text": "Die Brücke! Gleicher Sprung wie gestern – nur eben im Regen. Du schaffst das. Ech gleewen un dech!",
+  "fx": "radio",
+  "say": "Die Brücke! Gleicher Sprung wie gestern – nur eben im Regen. Du schaffst das. Ech glehwen un dech!"
+ },
+ {
+  "id": "lena2_valley",
+  "who": "lena",
+  "ref": "lena",
+  "emo": "erleichtert",
+  "ex": 0.6,
+  "cfg": 0.45,
+  "text": "Fast da! Der Tresor ist oben bei der Fahne.",
+  "fx": "radio"
+ },
+ {
+  "id": "lena4_start",
+  "who": "lena",
+  "ref": "lena",
+  "emo": "besorgt",
+  "ex": 0.55,
+  "cfg": 0.45,
+  "text": "Hallo? Ich höre dich nur ganz schwach … Folge den Fackeln!",
+  "fx": "radio"
+ },
+ {
+  "id": "lena4_pit",
+  "who": "lena",
+  "ref": "lena",
+  "emo": "erschrocken",
+  "ex": 0.75,
+  "cfg": 0.45,
+  "text": "Vorsicht! Da vorne fehlt der Boden. Spring rüber!",
+  "fx": "radio"
+ },
+ {
+  "id": "lena4_gap",
+  "who": "lena",
+  "ref": "lena",
+  "emo": "aufgeregt",
+  "ex": 0.75,
+  "cfg": 0.45,
+  "text": "Ein riesiges Loch! Sprint los und spring an der Kante!",
+  "fx": "radio"
+ },
+ {
+  "id": "lena4_beam",
+  "who": "lena",
+  "ref": "lena",
+  "emo": "ruhig",
+  "ex": 0.4,
+  "cfg": 0.45,
+  "text": "Ein schmaler Balken über dem Abgrund. Ganz ruhig … und schön gerade laufen.",
+  "fx": "radio"
+ },
+ {
+  "id": "lena4_pillars",
+  "who": "lena",
+  "ref": "lena",
+  "emo": "ermutigend",
+  "ex": 0.6,
+  "cfg": 0.45,
+  "text": "Die Säulen führen nach oben. Von einer zur nächsten – du machst das super!",
+  "fx": "radio"
+ },
+ {
+  "id": "lena4_exit",
+  "who": "lena",
+  "ref": "lena",
+  "emo": "glücklich",
+  "ex": 0.8,
+  "cfg": 0.45,
+  "text": "Ich sehe dich! Ich sehe dich! Die Treppe hoch, raus ins Licht!",
+  "fx": "radio"
+ },
+ {
+  "id": "lena5_start",
+  "who": "lena",
+  "ref": "lena",
+  "emo": "fröhlich",
+  "ex": 0.6,
+  "cfg": 0.45,
+  "text": "Wëllkomm am Müllerthal! Erst über die Baumstämme, dann runter zum Bach.",
+  "fx": "radio",
+  "say": "Wellkomm am Müllerthal! Erst über die Baumstämme, dann runter zum Bach."
+ },
+ {
+  "id": "lena5_creek",
+  "who": "lena",
+  "ref": "lena",
+  "emo": "verspielt",
+  "ex": 0.6,
+  "cfg": 0.45,
+  "text": "Der Bach! Spring auf den Stein in der Mitte – nasse Füße gibt es nicht!",
+  "fx": "radio"
+ },
+ {
+  "id": "lena5_gap",
+  "who": "lena",
+  "ref": "lena",
+  "emo": "verschmitzt",
+  "ex": 0.55,
+  "cfg": 0.45,
+  "text": "Durch die Felsspalte. Ja, sie ist eng – aber du passt durch, versprochen.",
+  "fx": "radio"
+ },
+ {
+  "id": "lena5_steps",
+  "who": "lena",
+  "ref": "lena",
+  "emo": "konzentriert",
+  "ex": 0.5,
+  "cfg": 0.45,
+  "text": "Die Felsstufen hoch. Eine nach der anderen!",
+  "fx": "radio"
+ },
+ {
+  "id": "lena5_log",
+  "who": "lena",
+  "ref": "lena",
+  "emo": "besorgt",
+  "ex": 0.5,
+  "cfg": 0.45,
+  "text": "Vorsicht, der Baumstamm ist rutschig. Langsam … ganz langsam.",
+  "fx": "radio"
+ },
+ {
+  "id": "lena5_top",
+  "who": "lena",
+  "ref": "lena",
+  "emo": "aufgeregt",
+  "ex": 0.7,
+  "cfg": 0.45,
+  "text": "Fast oben! Nur noch die letzten Felsen – ich sehe dich schon!",
+  "fx": "radio"
+ },
+ {
+  "id": "lena3_start",
+  "who": "lena",
+  "ref": "lena",
+  "emo": "fröhlich",
+  "ex": 0.5,
+  "cfg": 0.45,
+  "text": "Moien! Was für ein schöner Tag. Schau mal beim Kiosk auf dem Platz vorbei – der Herr dort hat einen Auftrag für dich.",
+  "fx": "radio"
+ },
+ {
+  "id": "end1",
+  "who": "narr",
+  "ref": "erzaehler",
+  "emo": "warm",
+  "ex": 0.5,
+  "cfg": 0.5,
+  "text": "Die Journalistin nimmt den Umschlag und lächelt. Morgen steht alles in der Zeitung – die Bastion bleibt stehen. Weiter geht es in Kapitel zwei: Nacht in der Altstadt.",
+  "fx": null
+ },
+ {
+  "id": "end2",
+  "who": "narr",
+  "ref": "erzaehler",
+  "emo": "triumphierend",
+  "ex": 0.55,
+  "cfg": 0.5,
+  "text": "Der Umschlag liegt sicher im Tresor der Bastion. Der Bauherr hat verloren. Fortsetzung folgt …",
+  "fx": null
+ },
+ {
+  "id": "end4",
+  "who": "narr",
+  "ref": "erzaehler",
+  "emo": "warm",
+  "ex": 0.55,
+  "cfg": 0.5,
+  "text": "Du kletterst aus dem Fels ins Tageslicht. Lena fällt dir um den Hals: Der Umschlag ist in Sicherheit, und der Bauherr muss vor Gericht. Ende von Kapitel drei.",
+  "fx": null
+ },
+ {
+  "id": "end5",
+  "who": "narr",
+  "ref": "erzaehler",
+  "emo": "heiter",
+  "ex": 0.55,
+  "cfg": 0.5,
+  "text": "Vom Aussichtsfelsen siehst du über das ganze Müllerthal. Der Wachmann gibt auf und trottet nach Hause. Lena lacht: Nächstes Mal machen wir hier einfach nur Urlaub. Ende von Kapitel vier.",
+  "fx": null
+ },
+ {
+  "id": "end3",
+  "who": "narr",
+  "ref": "erzaehler",
+  "emo": "freundlich",
+  "ex": 0.4,
+  "cfg": 0.5,
+  "text": "Du hast die Bastion erreicht. Schau dich ruhig weiter um – es gibt noch viel zu entdecken.",
+  "fx": null
+ },
+ {
+  "id": "w0",
+  "who": "chaser",
+  "ref": "wachmann_wuetend",
+  "emo": "wütend",
+  "ex": 0.95,
+  "cfg": 0.35,
+  "text": "Stehen bleiben! Sofort!",
+  "fx": null
+ },
+ {
+  "id": "w1",
+  "who": "chaser",
+  "ref": "wachmann_wuetend",
+  "emo": "wütend",
+  "ex": 0.85,
+  "cfg": 0.35,
+  "text": "Her mit dem Umschlag, Bürschchen!",
+  "fx": null
+ },
+ {
+  "id": "w2",
+  "who": "chaser",
+  "ref": "wachmann_wuetend",
+  "emo": "wütend",
+  "ex": 0.85,
+  "cfg": 0.35,
+  "text": "Na warte! Dich krieg ich!",
+  "fx": null
+ },
+ {
+  "id": "w3",
+  "who": "chaser",
+  "ref": "wachmann_amuesiert",
+  "emo": "grimmig-komisch",
+  "ex": 0.7,
+  "cfg": 0.35,
+  "text": "Ich hatte heute schon drei Kaffee. Ich bin hellwach!",
+  "fx": null
+ },
+ {
+  "id": "w4",
+  "who": "chaser",
+  "ref": "wachmann_wuetend",
+  "emo": "wütend",
+  "ex": 0.8,
+  "cfg": 0.35,
+  "text": "Du kannst nicht ewig rennen!",
+  "fx": null
+ },
+ {
+  "id": "w5",
+  "who": "chaser",
+  "ref": "wachmann_wuetend",
+  "emo": "keuchend",
+  "ex": 0.75,
+  "cfg": 0.35,
+  "text": "Hiergeblieben, du Dachhase! Oh mei, meine Knie …",
+  "say": "Hiergeblieben, du Dachhase! Oh mei, meine Knie …",
+  "fx": null
+ },
+ {
+  "id": "wcatch",
+  "who": "chaser",
+  "ref": "wachmann_amuesiert",
+  "emo": "triumphierend",
+  "ex": 0.7,
+  "cfg": 0.35,
+  "text": "Hab ich dich! So. Und jetzt her mit dem Umschlag.",
+  "fx": null
+ },
+ {
+  "id": "d0",
+  "who": "thief",
+  "ref": "dieb",
+  "emo": "frech",
+  "ex": 0.8,
+  "cfg": 0.35,
+  "text": "Fang mich doch, du Schnecke!",
+  "fx": null
+ },
+ {
+  "id": "d1",
+  "who": "thief",
+  "ref": "dieb",
+  "emo": "spöttisch",
+  "ex": 0.75,
+  "cfg": 0.35,
+  "text": "Viel zu langsam! Äddi!",
+  "say": "Viel zu langsam! Ädie!",
+  "fx": null
+ },
+ {
+  "id": "dcatch",
+  "who": "thief",
+  "ref": "dieb_ueberrascht",
+  "emo": "kleinlaut",
+  "ex": 0.6,
+  "cfg": 0.4,
+  "text": "Schon gut, schon gut! Hier ist die Kasse. Et deet mer leed …",
+  "say": "Schon gut, schon gut! Hier ist die Kasse. Et deht mer leht …",
+  "fx": null
+ },
+ {
+  "id": "k0",
+  "who": "kiosk",
+  "ref": "kiosk",
+  "emo": "empört",
+  "ex": 0.85,
+  "cfg": 0.35,
+  "text": "Haltet den Dieb! Der hat meine Kasse geklaut!",
+  "fx": null
+ },
+ {
+  "id": "k1",
+  "who": "kiosk",
+  "ref": "kiosk",
+  "emo": "dankbar",
+  "ex": 0.6,
+  "cfg": 0.45,
+  "text": "Villmools Merci! Du bist ein echter Held. Die Zeitung ist für dich ab heute gratis.",
+  "say": "Fillmohls Merci! Du bist ein echter Held. Die Zeitung ist für dich ab heute gratis.",
+  "fx": null
+ },
+ {
+  "id": "k2",
+  "who": "kiosk",
+  "ref": "kiosk",
+  "emo": "marktschreierisch",
+  "ex": 0.7,
+  "cfg": 0.4,
+  "text": "Frische Zeitung! Ganz frisch! Bauherr will die Bastion abreißen!",
+  "fx": null
+ },
+ {
+  "id": "c0",
+  "who": "shop",
+  "ref": "cafe",
+  "emo": "herzlich",
+  "ex": 0.55,
+  "cfg": 0.45,
+  "text": "Moien! Willkommen im Café Kiermes. Kaffee und Kuchen gibt es vorne an der Theke.",
+  "fx": null
+ },
+ {
+  "id": "c1",
+  "who": "shop",
+  "ref": "cafe",
+  "emo": "verschmitzt",
+  "ex": 0.6,
+  "cfg": 0.45,
+  "text": "Bitte schön! Mit dem Kuchen im Bauch läufst du bis nach Trier und zurück.",
+  "fx": null
+ },
+ {
+  "id": "s0",
+  "who": "shop",
+  "ref": "markt",
+  "emo": "freundlich",
+  "ex": 0.5,
+  "cfg": 0.5,
+  "text": "Gudde Mëtteg! Die Kasse ist gleich hier vorne.",
+  "say": "Gudde Mettech! Die Kasse ist gleich hier vorne.",
+  "fx": null
+ },
+ {
+  "id": "s1",
+  "who": "shop",
+  "ref": "markt",
+  "emo": "herzlich",
+  "ex": 0.55,
+  "cfg": 0.45,
+  "text": "Energieriegel und Wasser – für dich heute umsonst. Gudd Rees!",
+  "say": "Energieriegel und Wasser – für dich heute umsonst. Gutt Rehs!",
+  "fx": null
+ },
+ {
+  "id": "g0",
+  "who": "shop",
+  "ref": "galerist",
+  "emo": "flüsternd",
+  "ex": 0.35,
+  "cfg": 0.55,
+  "text": "Psst. Hier drin sucht dich niemand. Kunst beruhigt die Nerven.",
+  "fx": null
+ },
+ {
+  "id": "b0",
+  "who": "shop",
+  "ref": "wirt",
+  "emo": "gemütlich",
+  "ex": 0.55,
+  "cfg": 0.45,
+  "text": "Einmal Gromperekichelcher mit Apfelmus. Gudden Appetit!",
+  "say": "Einmal Grommperekichelcher mit Apfelmus. Gudden Appetit!",
+  "fx": null
+ },
+ {
+  "id": "p0",
+  "who": "police",
+  "ref": "polizist",
+  "emo": "bestimmt",
+  "ex": 0.7,
+  "cfg": 0.4,
+  "text": "Polizei! Halten Sie sofort an!",
+  "fx": "mega"
+ },
+ {
+  "id": "p1",
+  "who": "police",
+  "ref": "polizist",
+  "emo": "streng",
+  "ex": 0.7,
+  "cfg": 0.4,
+  "text": "Stellen Sie sofort den Motor ab!",
+  "fx": "mega"
+ },
+ {
+  "id": "pcatch",
+  "who": "police",
+  "ref": "polizist",
+  "emo": "trocken-ironisch",
+  "ex": 0.45,
+  "cfg": 0.5,
+  "text": "So. Führerschein, wann ech gelift. Ach … Sie haben gar keinen.",
+  "say": "So. Führerschein, wann ech gelieft. Ach … Sie haben gar keinen.",
+  "fx": null
+ },
+ {
+  "id": "t0",
+  "who": null,
+  "ref": "durchsage",
+  "emo": "sachlich",
+  "ex": 0.3,
+  "cfg": 0.6,
+  "text": "Nächster Halt: Luxemburg, Gare. Ausstieg in Fahrtrichtung rechts.",
+  "say": "Nächster Halt: Luxemburg, Gar. Ausstieg in Fahrtrichtung rechts.",
+  "fx": "pa"
+ },
+ {
+  "id": "x0",
+  "who": "walker",
+  "ref": "passant_a",
+  "emo": "genervt",
+  "ex": 0.75,
+  "cfg": 0.4,
+  "text": "He! Pass doch auf!",
+  "fx": null
+ },
+ {
+  "id": "x1",
+  "who": "walker",
+  "ref": "passantin_a",
+  "emo": "kopfschüttelnd",
+  "ex": 0.5,
+  "cfg": 0.5,
+  "text": "Die Jugend von heute … immer in Eile.",
+  "fx": null
+ },
+ {
+  "id": "x2",
+  "who": "walker",
+  "ref": "passant_b",
+  "emo": "grummelnd",
+  "ex": 0.55,
+  "cfg": 0.45,
+  "text": "Schon wieder Stau am Glacis. Wie jeden Tag.",
+  "say": "Schon wieder Stau am Glassi. Wie jeden Tag.",
+  "fx": null
+ },
+ {
+  "id": "x3",
+  "who": "walker",
+  "ref": "passantin_b",
+  "emo": "neugierig",
+  "ex": 0.55,
+  "cfg": 0.45,
+  "text": "Weißt du, ob die Schueberfouer schon offen ist?",
+  "say": "Weißt du, ob die Schuberfuhr schon offen ist?",
+  "fx": null
+ },
+ {
+  "id": "x4",
+  "who": "walker",
+  "ref": "passant_a",
+  "emo": "erschrocken",
+  "ex": 0.8,
+  "cfg": 0.4,
+  "text": "Oh! Vorsicht, junger Mann!",
+  "fx": null
+ },
+ {
+  "id": "x5",
+  "who": "walker",
+  "ref": "lena",
+  "emo": "staunend",
+  "ex": 0.65,
+  "cfg": 0.45,
+  "text": "Bist du etwa übers Dach gekommen?",
+  "fx": null
+ },
+ {
+  "id": "x6",
+  "who": "walker",
+  "ref": "passant_b",
+  "emo": "resigniert",
+  "ex": 0.5,
+  "cfg": 0.5,
+  "text": "Der Bus zwölf ist schon wieder zu spät. Typisch.",
+  "fx": null
+ },
+ {
+  "id": "x7",
+  "who": "walker",
+  "ref": "passantin_a",
+  "emo": "heiter",
+  "ex": 0.55,
+  "cfg": 0.45,
+  "text": "Moien! Schönes Wetter heute, oder?",
+  "fx": null
+ },
+ {
+  "id": "x8",
+  "who": "walker",
+  "ref": "passantin_b",
+  "emo": "fröstelnd",
+  "ex": 0.5,
+  "cfg": 0.5,
+  "text": "Bei dem Wetter bleibt man besser drinnen.",
+  "fx": null
+ }
+]

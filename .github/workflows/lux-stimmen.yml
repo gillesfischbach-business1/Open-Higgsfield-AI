@@ -1,0 +1,72 @@
+name: Lux Stimmen
+run-name: "Lux Stimmen ${{ inputs.nur || 'alle' }}"
+# Spricht alle Spielsätze mit Chatterbox Multilingual (MIT-Lizenz, nur CPU) und legt die WAVs
+# im Zweig lux-stimmen-ausgabe ab. Modelldateien lädt der GitHub-Rechner selbst (anonym).
+on:
+  push:
+    branches: [lux-stimmen]
+    paths: ["lux-stimmen/**", ".github/workflows/lux-stimmen.yml"]
+  workflow_dispatch:
+    inputs:
+      nur:
+        description: "Nur diese Satz-IDs (Komma-getrennt), leer = alle"
+        type: string
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: lux-stimmen
+  cancel-in-progress: true
+jobs:
+  sprechen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        teil: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      NUR: ${{ inputs.nur }}
+      TAKES: "3"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: lux-stimmen
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: lux-stimmen/requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: lux-stimmen-modelle-v1
+      - run: pip install -r lux-stimmen/requirements.txt
+      - name: Sprechen
+        run: |
+          if [ -n "$NUR" ] && [ "${{ matrix.teil }}" != "0" ]; then echo "nur Teil 0"; mkdir -p ausgabe; exit 0; fi
+          python lux-stimmen/sprechen.py ${{ matrix.teil }} 8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stimmen-${{ matrix.teil }}
+          path: ausgabe
+          if-no-files-found: ignore
+  ablegen:
+    needs: sprechen
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: alle
+          merge-multiple: true
+      - name: In Zweig lux-stimmen-ausgabe ablegen
+        run: |
+          cd alle
+          ls | wc -l
+          git init -q -b lux-stimmen-ausgabe
+          git config user.name "lux-stimmen"; git config user.email "lux-stimmen@users.noreply.github.com"
+          git add -A; git commit -qm "Stimmen ${{ github.run_id }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" lux-stimmen-ausgabe
+          for f in bericht_*.json; do python3 -c "import json,sys;[print('::notice::',r['id'],r['cer'],r['gehoert']) for r in json.load(open(sys.argv[1]))]" $f; done
