@@ -8,6 +8,7 @@ from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 from faster_whisper import WhisperModel
 
 shard, shards, takes = int(sys.argv[1]), int(sys.argv[2]), int(os.environ.get('TAKES', '3'))
+seed0 = int(os.environ.get('SEED', '1000'))
 only = [x for x in os.environ.get('NUR', '').split(',') if x]
 lines = json.load(open('lux-stimmen/lines.json'))
 lines = [l for i, l in enumerate(lines) if (only and l['id'] in only) or (not only and i % shards == shard)]
@@ -39,9 +40,9 @@ for l in lines:
     ref = f"lux-stimmen/refs/{l['ref']}.wav"
     best = None
     for k in range(takes):
-        torch.manual_seed(1000 + k * 17)
+        torch.manual_seed(seed0 + k * 17)
         t1 = time.time()
-        wav = tts.generate(text, language_id='de', audio_prompt_path=ref, exaggeration=l['ex'], cfg_weight=l['cfg'], temperature=0.75 + 0.05 * k)
+        wav = tts.generate(text, language_id='de', audio_prompt_path=ref, exaggeration=l['ex'], cfg_weight=l['cfg'], temperature=0.7 + 0.05 * (k % 4))
         p = f"{out}/{l['id']}_{k}.wav"; ta.save(p, wav, tts.sr)
         segs, _ = asr.transcribe(p, language='de', beam_size=5)
         heard = ' '.join(s.text for s in segs)

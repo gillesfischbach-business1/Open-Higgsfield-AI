@@ -12,6 +12,14 @@ on:
         description: "Nur diese Satz-IDs (Komma-getrennt), leer = alle"
         type: string
         default: ""
+      takes:
+        description: "Aufnahmen je Satz"
+        type: string
+        default: "3"
+      seed:
+        description: "Startwert fuer die Zufallszahlen (anderer Wert = neue Takes)"
+        type: string
+        default: "1000"
 permissions:
   contents: write
 concurrency:
@@ -27,7 +35,8 @@ jobs:
         teil: [0, 1, 2, 3, 4, 5, 6, 7]
     env:
       NUR: ${{ inputs.nur }}
-      TAKES: "3"
+      TAKES: ${{ inputs.takes || '3' }}
+      SEED: ${{ inputs.seed || '1000' }}
       HF_HUB_DISABLE_TELEMETRY: "1"
     steps:
       - uses: actions/checkout@v4
