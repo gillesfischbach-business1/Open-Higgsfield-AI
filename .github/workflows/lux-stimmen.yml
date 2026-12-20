@@ -42,7 +42,11 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: lux-stimmen-modelle-v1
-      - run: pip install -r lux-stimmen/requirements.txt
+      - name: Werkzeuge installieren
+        run: |
+          pip install "numpy<2" cython wheel "setuptools<81"
+          pip install --no-build-isolation pkuseg==0.0.25
+          pip install -r lux-stimmen/requirements.txt
       - name: Sprechen
         run: |
           if [ -n "$NUR" ] && [ "${{ matrix.teil }}" != "0" ]; then echo "nur Teil 0"; mkdir -p ausgabe; exit 0; fi
