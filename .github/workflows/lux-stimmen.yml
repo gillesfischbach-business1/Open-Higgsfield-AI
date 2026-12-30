@@ -35,7 +35,7 @@ jobs:
         teil: [0, 1, 2, 3, 4, 5, 6, 7]
     env:
       NUR: ${{ inputs.nur }}
-      TAKES: ${{ inputs.takes || '3' }}
+      TAKES: ${{ inputs.takes || '5' }}
       SEED: ${{ inputs.seed || '1000' }}
       HF_HUB_DISABLE_TELEMETRY: "1"
     steps:
